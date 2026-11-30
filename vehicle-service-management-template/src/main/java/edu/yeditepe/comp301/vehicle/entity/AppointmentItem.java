@@ -2,6 +2,7 @@ package edu.yeditepe.comp301.vehicle.entity;
 
 import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.validation.constraints.*;
 
 import java.math.*;
 
@@ -10,10 +11,20 @@ public class AppointmentItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank
+    @Column(nullable = false)
     private String description;
+    @NotNull
+    @Positive
+    @Column(nullable = false)
     private Long partId;
+    @NotNull
+    @Positive
+    @Column(nullable = false)
     private Integer quantity;
-    @Column(precision = 12, scale = 2)
+    @NotNull
+    @DecimalMin(value = "0.00", inclusive = true)
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal unitPrice;
     @JsonIgnore
     @ManyToOne(optional = false)
